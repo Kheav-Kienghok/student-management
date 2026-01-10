@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Lesson } from './lesson.entity';
 import { v4 as uuid } from 'uuid';
 import { Repository } from 'typeorm';
+import { CreateLessonInput } from './lesson.input';
 
 @Injectable()
 export class LessonService {
@@ -11,14 +12,20 @@ export class LessonService {
     private lessonRepository: Repository<Lesson>,
   ) {}
 
-  async createLesson(name, startDate, endDate) {
+  async getAllLessons(): Promise<Lesson[]> {
+    return this.lessonRepository.find();
+  }
+
+  async createLesson(createLessonInput: CreateLessonInput): Promise<Lesson> {
     const lesson = this.lessonRepository.create({
       id: uuid(),
-      name,
-      startDate,
-      endDate,
+      ...createLessonInput,
     });
 
     return this.lessonRepository.save(lesson);
+  }
+
+  async getLessonById(id: string): Promise<Lesson | null> {
+    return this.lessonRepository.findOneBy({ id });
   }
 }

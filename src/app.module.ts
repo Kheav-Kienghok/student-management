@@ -5,6 +5,8 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Lesson } from './lesson/lesson.entity';
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { StudentModule } from './student/student.module';
+import { Student } from './student/student.entity';
 
 @Module({
   imports: [
@@ -19,7 +21,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
         type: 'mongodb',
         url: config.get<string>('MONGO_URI'),
         synchronize: true,
-        entities: [Lesson],
+        entities: [Lesson, Student],
       }),
     }),
 
@@ -29,6 +31,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
     }),
 
     LessonModule,
+
+    StudentModule,
   ],
 })
 export class AppModule {}
