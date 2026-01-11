@@ -20,7 +20,7 @@ import { Student } from './student/student.entity';
       useFactory: (config: ConfigService) => ({
         type: 'mongodb',
         url: config.get<string>('MONGO_URI'),
-        synchronize: true,
+        synchronize: false,
         entities: [Lesson, Student],
       }),
     }),

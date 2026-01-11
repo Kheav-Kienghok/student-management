@@ -9,7 +9,7 @@ export class Student {
   id: string;
 
   @Column()
-  firtName: string;
+  firstName: string;
 
   @Column()
   lastName: string;

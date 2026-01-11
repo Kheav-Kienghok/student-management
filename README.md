@@ -1,98 +1,147 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Student Management Project
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A GraphQL-based backend for managing students and lessons. Built with NestJS and TypeORM using MongoDB.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Features
 
-## Description
+- **Create, Read, Update, Delete (CRUD)** operations for students and lessons
+- **Assign students to lessons**
+- **Query lessons along with their enrolled students**
+- **Flexible date management for lessons**
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+---
 
-## Project setup
+## Installation
+
+1. Clone the repository:
 
 ```bash
-$ pnpm install
+git clone https://github.com/Kheav-Kienghok/student-management
+cd student-management
 ```
 
-## Compile and run the project
+1. Install dependencies:
 
 ```bash
-# development
-$ pnpm run start
-
-# watch mode
-$ pnpm run start:dev
-
-# production mode
-$ pnpm run start:prod
+npm install
 ```
 
-## Run tests
+1. Configure environment variables in `.env`:
+
+```env
+MONGO_URI=<your-mongodb-connection-string>
+PORT=3000
+```
+
+1. Start the server:
 
 ```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
+npm run start:dev
 ```
 
-## Deployment
+Server will run at `http://localhost:3000/graphql` for GraphQL Playground.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+---
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## GraphQL Mutations
 
-```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
+### Create Students
+
+```graphql
+mutation {
+  charlie: createStudent(
+    createStudentInput: { firstName: "Charlie", lastName: "Green" }
+  ) { id firstName lastName }
+
+  diana: createStudent(
+    createStudentInput: { firstName: "Diana", lastName: "White" }
+  ) { id firstName lastName }
+
+  eve: createStudent(
+    createStudentInput: { firstName: "Eve", lastName: "Black" }
+  ) { id firstName lastName }
+
+  frank: createStudent(
+    createStudentInput: { firstName: "Frank", lastName: "Blue" }
+  ) { id firstName lastName }
+}
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### Create Lessons
 
-## Resources
+```graphql
+mutation {
+  science301: createLesson(
+    createLessonInput: {
+      name: "Science 301"
+      startDate: "2026-03-01"
+      endDate: "2026-08-01"
+      students: [
+        "cf5298c0-3c22-40fb-a55d-5d193f550815",
+        "e1c2614d-0e0d-4571-8b32-b1711f853146",
+        "d3df5ba8-7d99-47ce-a4ff-1d51fff698f6",
+        "d02e8106-3bf8-4576-bd21-8f984c3882d3"
+      ]
+    }
+  ) { id name startDate endDate students { firstName lastName } }
 
-Check out a few resources that may come in handy when working with NestJS:
+  art401: createLesson(
+    createLessonInput: {
+      name: "Art 401"
+      startDate: "2026-04-01"
+      endDate: "2026-09-01"
+      students: [
+        "cf5298c0-3c22-40fb-a55d-5d193f550815",
+        "e1c2614d-0e0d-4571-8b32-b1711f853146"
+      ]
+    }
+  ) { id name startDate endDate students { firstName lastName } }
+}
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+### Assign Students to Lesson
 
-## Support
+```graphql
+mutation AssignStudentsToLesson {
+  assignStudentToLesson(
+    assignStudentToLessonInput: {
+      lessonId: "1b8d101b-38b5-492c-a845-131309682a02"
+      studentIds: [
+        "25ca13e0-ea40-49f9-8e6b-def821d633fb",
+        "285f6944-b998-462c-b35d-fdd6111d0c41",
+        "766590b3-c90b-49a5-a476-da595c4e7638",
+        "c1710863-3086-45f6-bf4b-6da740e49b23"
+      ]
+    }
+  ) { id name students { id firstName lastName } }
+}
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+### Update Lesson
 
-## Stay in touch
+```graphql
+mutation {
+  updateLesson(
+    id: "314508cb-5845-4dfb-adae-553fc937234c"
+    updateLessonInput: {
+      name: "Distributed Systems"
+      students: [
+        "54f3abf4-f5c2-4479-8e65-5528a8aa7e99",
+        "3c5c759d-138a-4909-b56d-a1482918d51c",
+        "49c864ef-fabc-409a-92d2-be6132a5f368",
+        "653a1fe2-33f8-4ce4-926c-403a8159f6ca"
+      ]
+    }
+  ) { id name students { firstName lastName } }
+}
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### Delete Lesson
 
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+```graphql
+mutation {
+  deleteLesson(
+    id: "6498c2e8-60f1-47a6-90c0-782bfe2da74e"
+  ) { id name }
+}
+```

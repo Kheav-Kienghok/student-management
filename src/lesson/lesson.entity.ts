@@ -1,3 +1,4 @@
+import { Student } from 'src/student/student.entity';
 import { Entity, Column, PrimaryColumn, ObjectIdColumn } from 'typeorm';
 
 @Entity()
@@ -16,4 +17,7 @@ export class Lesson {
 
   @Column()
   endDate: string;
+
+  @Column()
+  students: string[];
 }

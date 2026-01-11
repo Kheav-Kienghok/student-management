@@ -1,5 +1,5 @@
 import { Field, InputType } from '@nestjs/graphql';
-import { MinLength } from 'class-validator/types/decorator/string/MinLength';
+import { MinLength } from 'class-validator';
 
 @InputType()
 export class CreateStudentInput {
